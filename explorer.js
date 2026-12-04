@@ -145,6 +145,9 @@
         'data-grid="'+kind+'"'+(kind==='cell'?' data-pair="'+changes.dim+'|'+changes.layer+'"':'')+' aria-label="'+esc(text+'，'+val+' 项，查看资料')+'"'+(chosen?' aria-current="true"':''));
     }
     function matrix() {
+      const research = (d.researchEvidence || []).filter(item =>
+        (!country || item.country === country) && (!dim || item.dimension === dim) && (!layer || item.layer === layer));
+      const researchCount = new Set(research.map(item => item.id)).size;
       const originLink=document.getElementById('origin-return');
       originLink.href=back;originLink.textContent='‹ 返回'+(names[back.split('.')[0]]||'首页');
       const active=document.querySelector('.nav a[href="'+back.split('?')[0]+'"]');
@@ -170,7 +173,7 @@
         const title=[d.areas[country],dimMap.get(dim)?.name,layerMap.get(layer)?.name,groups[side]].filter(Boolean).join(' · ')||'本范围资料';
         outcomes='<div id="cross-results" tabindex="-1"><div class="cross-heading"><h2>'+esc(title)+'</h2>'+link('返回覆盖表',cleared,'linkbutton')+'</div><div class="ab-jumps">'+link('直接匹配 '+direct.length,'#result-A')+link('相关资料 '+related.length,'#result-B')+link('一般背景 '+background.length,'#result-C')+'</div>'+cards(direct,'A',state)+cards(related,'B',state)+cards(background,'C',state)+'</div>';
       }
-      root.innerHTML=axes()+'<section class="panel matrix-panel" id="coverage"><div class="sectionhead"><h2>'+esc(d.areas[country]||'全部国家及地区')+'资料覆盖</h2>'+link(scoped.length+' 项实质研究资料 ›',murl({dim:'',layer:'',show:'all'},'cross-results'),'linkbutton')+'</div><p class="sub">格内计同一项公开依据支持的直接配对。行末、列底分别计有该轴标注的实质资料。点击格面可核对直接匹配、相关资料及原始出处。</p>'+table+'<div class="side-counts">'+counts+'</div><p class="matrix-note">0 表示本版在该组合下暂无可公开的直接依据。相关资料单列，原表缺失标记和书目索引可在资源目录查阅。</p></section>'+outcomes;
+      root.innerHTML=axes()+'<section class="panel matrix-panel" id="coverage"><div class="sectionhead"><h2>'+esc(d.areas[country]||'全部国家及地区')+'资料覆盖</h2>'+link(scoped.length+' 项实质研究资料 ›',murl({dim:'',layer:'',show:'all'},'cross-results'),'linkbutton')+'</div><p class="sub">格内计同一项公开依据支持的直接配对。行末、列底分别计有该轴标注的实质资料。点击格面可核对直接匹配、相关资料及原始出处。</p>'+table+'<div class="side-counts">'+counts+'</div><p class="matrix-note">0 表示本版在该组合下暂无可公开的直接依据。相关资料单列，原表缺失标记和书目索引可在资源目录查阅。</p><p class="matrix-note" data-research-count="'+researchCount+'">当前筛选范围内，已获准公开的研究证据关系为 '+researchCount+' 条。研究证据与资料分类分别计数。</p></section>'+outcomes;
     }
     function culture() {
       jump({});

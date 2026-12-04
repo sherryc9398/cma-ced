@@ -17,7 +17,11 @@ const cmaPublicEdition = (() => {
       records.push(...patch.records);
       sources.push(...patch.sources);
     });
-    return {...base, version:edition.version, date:edition.date, records, sources};
+    const review = await read(edition.classifications.name);
+    if (review.records.length !== edition.classifications.records) throw Error('Incomplete classifications');
+    const updated = new Map(review.records.map(entry => [entry.id, entry.layers]));
+    const published = records.map(row => updated.has(row.id) ? {...row, layers:updated.get(row.id)} : row);
+    return {...base, version:edition.version, date:edition.date, records:published, sources, researchEvidence:edition.researchEvidence};
   }
   return () => pending || (pending = load());
 })();
