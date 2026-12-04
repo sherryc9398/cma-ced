@@ -44,6 +44,11 @@ function hasCoverage(row, type) {
     default: return true;
   }
 }
+function validMatrixReturn(raw) {
+  if (!raw || raw.length > 1500 || !/^matrix[.]html(?:[?#]|$)/.test(raw)) return '';
+  const target = new URL(raw, location.href);
+  return target.origin === location.origin && target.pathname === new URL('matrix.html',location.href).pathname ? raw : '';
+}
 function showDetail(data, sources) {
   const id = params.get('record');
   const record = data.records.find(row => row.id === id);
@@ -51,7 +56,8 @@ function showDetail(data, sources) {
   const box = document.getElementById('detail');
   box.hidden = false;
   const article = node('article', undefined, 'panel detail');
-  article.append(anchor('‹ 返回检索结果', catalogURL({record: ''})));
+  const back = validMatrixReturn(params.get('from'));
+  article.append(anchor(back ? '‹ 返回交叉检索' : '‹ 返回检索结果', back || catalogURL({record: ''})));
   if (!record) {
     article.append(node('h2', '未找到这条公开记录'), anchor('查看资源目录', 'catalog.html'));
     box.append(article);
@@ -95,6 +101,12 @@ function renderCatalog(data) {
     showDetail(data, sources);
     return;
   }
+  const seriesMode = params.get('mode') === 'series';
+  for (const item of document.querySelectorAll('[data-mode]')) {
+    const value = item.dataset.mode;
+    item.href = catalogURL({mode: value === 'series' ? 'series' : '', page: ''});
+    if ((value === 'series') === seriesMode) item.setAttribute('aria-current','page');
+  }
   const form = document.getElementById('catalog-filters');
   for (const field of form.elements) {
     if (field.name) field.value = params.get(field.name) || '';
@@ -102,6 +114,7 @@ function renderCatalog(data) {
   form.addEventListener('submit', event => {
     event.preventDefault();
     const query = new URLSearchParams();
+    if (seriesMode) query.set("mode", "series");
     for (const [key, value] of new FormData(form)) {
       if (value.trim()) query.set(key, value.trim());
     }
@@ -124,6 +137,21 @@ function renderCatalog(data) {
   rows.sort((a, b) => sources.get(a.source).name.localeCompare(sources.get(b.source).name, 'zh-CN')
     || a.title.localeCompare(b.title, 'zh-CN') || String(a.period || '').localeCompare(String(b.period || ''))
     || a.locator.localeCompare(b.locator, 'zh-CN', {numeric: true}));
+  if (seriesMode) {
+    const groups = new Map();
+    for (const row of rows) groups.set(row.source, (groups.get(row.source) || 0) + 1);
+    document.getElementById('result-heading').textContent = '资源系列 · ' + groups.size + ' 个';
+    const results = document.getElementById('results');
+    results.classList.add('seriesgrid');
+    for (const [id, count] of groups) {
+      const source = sources.get(id);
+      const card = anchor('', catalogURL({mode:'', source:id, page:''}), 'seriescard');
+      card.append(node('strong',source.name), node('p',source.title,'metadata'),node('small',count+' 条 · '+source.provider));
+      results.append(card);
+    }
+    if (!groups.size) results.append(node('p','本范围暂无可公开的系列记录。','empty'));
+    return;
+  }
   const pages = Math.ceil(rows.length / pageSize);
   const requested = Number(params.get('page'));
   const page = Math.max(1, Math.min(pages || 1, Number.isInteger(requested) ? requested : 1));
@@ -140,7 +168,9 @@ function renderCatalog(data) {
     const heading = node('h3');
     heading.append(anchor(row.title, catalogURL({record: row.id})));
     label.append(heading, node('p', [data.areas[row.country], row.kind, row.period, row.group, sources.get(row.source).name].filter(Boolean).join(' · '), 'metadata'));
-    article.append(label);
+    const icon = node('span', ({'统计记录':'数','资料说明':'文','机构资料':'组','书目索引':'录'})[row.kind] || '录', 'record-icon');
+    icon.setAttribute('aria-hidden','true');
+    article.append(icon,label);
     if (row.display !== undefined) {
       const value = node('div', printValue(row), 'result-value');
       value.append(node('small', row.status));
@@ -164,8 +194,8 @@ if (pageName === 'catalog') {
     box.replaceChildren(node('p', '资料目录未能载入。请刷新页面后重试。'));
     document.body.dataset.failed = 'true';
   });
-} else {
-  const key = {culture: 'dim', ecology: 'layer', about: 'section'}[pageName];
+} else if (pageName === 'about') {
+  const key = 'section';
   const chosen = key && params.get(key);
   if (chosen) {
     const section = document.getElementById(chosen);
