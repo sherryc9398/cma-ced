@@ -1,4 +1,27 @@
 'use strict';
+const cmaPublicEdition = (() => {
+  let pending;
+  async function read(name) {
+    const response = await fetch(name, {credentials: 'omit'});
+    if (!response.ok) throw Error('HTTP ' + response.status);
+    return response.json();
+  }
+  async function load() {
+    const [base, edition] = await Promise.all([read('data.json'), read('public-edition.json')]);
+    if (base.version !== edition.baseVersion) throw Error('Incompatible public base');
+    const patches = await Promise.all(edition.files.map(file => read(file.name)));
+    const records = base.records.slice(), sources = base.sources.slice();
+    patches.forEach((patch, i) => {
+      if (patch.records.length !== edition.files[i].records || patch.sources.length !== edition.files[i].sources)
+        throw Error('Incomplete public supplement');
+      records.push(...patch.records);
+      sources.push(...patch.sources);
+    });
+    return {...base, version:edition.version, date:edition.date, records, sources};
+  }
+  return () => pending || (pending = load());
+})();
+'use strict';
 
 const params = new URLSearchParams(location.search);
 const pageName = document.body.dataset.page;
@@ -197,10 +220,7 @@ function renderCatalog(data) {
   }
 }
 if (pageName === 'catalog') {
-  fetch('data.json', {credentials: 'omit'}).then(response => {
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    return response.json();
-  }).then(renderCatalog).catch(() => {
+  cmaPublicEdition().then(renderCatalog).catch(() => {
     const box = document.getElementById('results');
     box.replaceChildren(node('p', '资料目录未能载入。请刷新页面后重试。'));
     document.body.dataset.failed = 'true';

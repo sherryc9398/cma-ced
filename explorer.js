@@ -227,9 +227,7 @@
     const id=location.hash.slice(1);
     if(['cross-results','result-A','result-B','result-C','coverage'].includes(id))requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start'}));
   }
-  fetch('data.json',{credentials:'omit'}).then(r=>{
-    if(!r.ok)throw Error(String(r.status));return r.json();
-  }).then(data=>{reviewedData=data;render(data);}).catch(()=>{
+  cmaPublicEdition().then(data=>{reviewedData=data;render(data);}).catch(()=>{
     document.body.dataset.failed='true';
     const el=root||document.getElementById('home-axes');
     el.insertAdjacentHTML('afterbegin','<p class="panel" role="alert">公开资料暂时未能载入，请刷新后重试。</p>');
