@@ -82,15 +82,16 @@
       return (r.pairs||[]).some(([a,b])=>(!di||a===di)&&(!la||b===la));
     }
     function partialHit(r,di,la) {
-      return (!di&&!la)||(!!di&&r.dimensions.includes(di))||(!!la&&r.layers.includes(la));
+      return ((!di&&!la)&&(r.dimensions.length||r.layers.length))||(!!di&&r.dimensions.includes(di))||(!!la&&r.layers.includes(la));
     }
     function split(rows,di,la) {
-      const direct=[], related=[];
+      const direct=[], related=[], background=[];
       for(const row of rows) {
         if(pairHit(row,di,la)) direct.push(row);
         else if(partialHit(row,di,la)) related.push(row);
+        else if(!row.dimensions.length && !row.layers.length) background.push(row);
       }
-      return {direct,related};
+      return {direct,related,background};
     }
     function labels(r) {
       if ((r.pairs||[]).length) return 'direct';
@@ -123,21 +124,21 @@
         '本条属于所选范围的公开资料。其分类和统计口径可在原出处核对。';
     }
     function cards(list,role,state) {
-      const isA=role==='A',key=isA?'apg':'bpg',size=pageSize;
+      const isA=role==='A',key={A:'apg',B:'bpg',C:'cpg'}[role],size=pageSize;
       const last=Math.max(1,Math.ceil(list.length/size));
       const n=Math.min(last,Math.max(1,parseInt(params.get(key),10)||1));
-      const keep={...state,apg:params.get('apg')||'',bpg:params.get('bpg')||''};
-      const title=isA?'A. 直接匹配资料':'B. 相关研究资料';
-      const intro=isA?'同一项公开依据同时支持所选文化内容及其生态关系。':'按同一地域范围列出部分匹配。每条写明入选依据，可回查原始出处。';
+      const keep={...state,apg:params.get('apg')||'',bpg:params.get('bpg')||'',cpg:params.get('cpg')||''};
+      const title={A:'A. 直接匹配资料',B:'B. 单轴及部分相关资料',C:'C. 一般背景资料'}[role];
+      const intro={A:'同一项公开依据同时支持文化内容和生态关系。分类供检索，所依据的命题与页段列于下方。',B:'记录具有所选文化或生态轴标注，可按页段核对。',C:'这些记录在当前地域范围内，尚无公开的文化或生态轴标注。'}[role];
       const html=list.slice((n-1)*size,n*size).map(r=>{
         const s=sourceMap.get(r.source), backTo=murl(keep,'result-'+role);
         const detail=href('catalog',{record:r.id,from:backTo});
         return '<article class="cross-entry"><a class="ref-card" href="'+esc(detail)+'"><span class="record-icon">'+esc(({统计记录:'数',机构资料:'组',资料说明:'文'})[r.kind]||'录')+'</span><span><strong>'+esc(r.title)+'</strong><small>'+esc([d.areas[r.country],r.kind,r.period,s.name].filter(Boolean).join(' · '))+'</small></span></a><div class="result-context">'+
-          (!isA?'<p>'+esc(reasons(r,dim,layer))+'</p>':'')+link('核对出处 ›',detail,'linkbutton')+' · '+esc(r.locator)+' · '+link('原始出处 ↗',s.url,'linkbutton','target="_blank" rel="noopener noreferrer"')+'</div></article>';
+          (isA?(r.pairEvidence||[]).filter(e=>(!dim||e.dimension===dim)&&(!layer||e.layer===layer)).map(e=>'<p>'+esc(e.basis)+'</p>').join('')+'<small>'+esc(r.classificationNote)+'</small>':role==='B'?'<p>'+esc(reasons(r,dim,layer))+'</p>':'')+link('核对出处 ›',detail,'linkbutton')+' · '+esc(r.locator)+' · '+link('原始出处 ↗',s.url,'linkbutton','target="_blank" rel="noopener noreferrer"')+'</div></article>';
       }).join('');
       const pager=last>1?'<nav class="cross-pager" aria-label="'+esc(title)+'分页">'+(n>1?link('上一页',murl({...keep,[key]:n-1},'result-'+role),'menu-button'):'')+'<span>第 '+n+' / '+last+' 页</span>'+(n<last?link('下一页',murl({...keep,[key]:n+1},'result-'+role),'menu-button'):'')+'</nav>':'';
       return '<section class="panel ab-result" id="result-'+role+'" data-role="'+role+'" data-count="'+list.length+'"><div class="listhead"><h2>'+title+'</h2><b>'+list.length+' 项</b></div><p class="sub">'+intro+'</p>'+
-        (html||'<p class="empty">'+(isA?'这个范围尚无可核对的直接关联。下方列出具有部分依据的相关资料。':'当前条件下暂无具有公开依据的相关资料。')+'</p>')+pager+'</section>';
+        (html||'<p class="empty">'+(isA?'这个范围尚无可核对的直接关联。下方列出具有部分依据的相关资料。':'当前分组暂无资料。')+'</p>')+pager+'</section>';
     }
     function gridValue(val, changes, text, kind, chosen=false) {
       return link(val,murl(changes,'cross-results'),'grid-value '+(val?'occupied':'zero')+(chosen?' chosen':''),
@@ -165,9 +166,9 @@
       const state={side,margin:params.get('margin')||'',show:params.get('show')||''};
       if(country||dim||layer||side||state.show==='all'){
         const pool=side?scoped.filter(r=>labels(r)===side):scoped;
-        const {direct,related}=split(pool,dim,layer);
+        const {direct,related,background}=split(pool,dim,layer);
         const title=[d.areas[country],dimMap.get(dim)?.name,layerMap.get(layer)?.name,groups[side]].filter(Boolean).join(' · ')||'本范围资料';
-        outcomes='<div id="cross-results" tabindex="-1"><div class="cross-heading"><h2>'+esc(title)+'</h2>'+link('返回覆盖表',cleared,'linkbutton')+'</div><div class="ab-jumps">'+link('直接匹配 '+direct.length,'#result-A')+link('相关资料 '+related.length,'#result-B')+'</div>'+cards(direct,'A',state)+cards(related,'B',state)+'</div>';
+        outcomes='<div id="cross-results" tabindex="-1"><div class="cross-heading"><h2>'+esc(title)+'</h2>'+link('返回覆盖表',cleared,'linkbutton')+'</div><div class="ab-jumps">'+link('直接匹配 '+direct.length,'#result-A')+link('相关资料 '+related.length,'#result-B')+link('一般背景 '+background.length,'#result-C')+'</div>'+cards(direct,'A',state)+cards(related,'B',state)+cards(background,'C',state)+'</div>';
       }
       root.innerHTML=axes()+'<section class="panel matrix-panel" id="coverage"><div class="sectionhead"><h2>'+esc(d.areas[country]||'全部国家及地区')+'资料覆盖</h2>'+link(scoped.length+' 项实质研究资料 ›',murl({dim:'',layer:'',show:'all'},'cross-results'),'linkbutton')+'</div><p class="sub">格内计同一项公开依据支持的直接配对。行末、列底分别计有该轴标注的实质资料。点击格面可核对直接匹配、相关资料及原始出处。</p>'+table+'<div class="side-counts">'+counts+'</div><p class="matrix-note">0 表示本版在该组合下暂无可公开的直接依据。相关资料单列，原表缺失标记和书目索引可在资源目录查阅。</p></section>'+outcomes;
     }
@@ -224,7 +225,7 @@
     });
     document.body.dataset.explorerReady='true';
     const id=location.hash.slice(1);
-    if(['cross-results','result-A','result-B','coverage'].includes(id))requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start'}));
+    if(['cross-results','result-A','result-B','result-C','coverage'].includes(id))requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start'}));
   }
   fetch('data.json',{credentials:'omit'}).then(r=>{
     if(!r.ok)throw Error(String(r.status));return r.json();

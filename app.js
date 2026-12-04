@@ -83,6 +83,14 @@ function showDetail(data, sources) {
   field('权重', record.weighting);
   field('分母口径', record.denominator);
   field('公布人口基数', record.populationBase);
+  if (record.dimensions.length) field('文化分类', record.dimensions.map(id => data.framework.dimensions.find(d => d.id === id).name).join('、'));
+  for (const e of record.pairEvidence || []) {
+    const dim = data.framework.dimensions.find(d => d.id === e.dimension);
+    const layer = data.framework.layers.find(l => l.id === e.layer);
+    field(dim.name + ' × ' + layer.name, e.basis);
+  }
+  field('分类性质', record.classificationNote);
+  field('解释范围', record.limits);
   if (record.layers.length) {
     field('生态分类', record.layers.map(id => data.framework.layers.find(layer => layer.id === id).name).join('、'));
   }
@@ -127,10 +135,13 @@ function renderCatalog(data) {
     }
     if (params.get('layer') && !row.layers.includes(params.get('layer'))) return false;
     if (params.get('dim') && !row.dimensions.includes(params.get('dim'))) return false;
+    if (params.get('dim') && params.get('layer') && !(row.pairs || []).some(([d,l]) => d === params.get('dim') && l === params.get('layer'))) return false;
     if (!hasCoverage(row, params.get('coverage'))) return false;
     const src = sources.get(row.source);
     const text = [row.title, row.subject, row.period, row.locator, row.group, row.summary, row.id,
       row.kind, row.status, row.display, data.areas[row.country], src.name, src.title, src.provider,
+      ...row.dimensions.map(key => data.framework.dimensions.find(dim => dim.id === key).name),
+      ...(row.pairEvidence || []).map(e => e.basis),
       ...row.layers.map(key => data.framework.layers.find(layer => layer.id === key).name)].join(' ').toLocaleLowerCase();
     return words.every(word => text.includes(word));
   });
