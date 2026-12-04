@@ -21,7 +21,12 @@ const cmaPublicEdition = (() => {
     if (review.records.length !== edition.classifications.records) throw Error('Incomplete classifications');
     const updated = new Map(review.records.map(entry => [entry.id, entry.layers]));
     const published = records.map(row => updated.has(row.id) ? {...row, layers:updated.get(row.id)} : row);
-    return {...base, version:edition.version, date:edition.date, records:published, sources, researchEvidence:edition.researchEvidence};
+    const citation = edition.citationUpdate;
+    const citedRecords = published.map(row => Object.hasOwn(citation.locators, row.id)
+      ? {...row, locator: citation.locators[row.id]} : row);
+    const citedSources = sources.map(source => source.id === citation.sourceId
+      ? {...source, ...citation.sourceFields} : source);
+    return {...base, version:edition.version, date:edition.date, records:citedRecords, sources:citedSources, researchEvidence:edition.researchEvidence};
   }
   return () => pending || (pending = load());
 })();
@@ -123,6 +128,7 @@ function showDetail(data, sources) {
   }
   field('发布机构', source.provider);
   field('原始资料', outside(source.title, source.url));
+  if (source.originalUrl) field('历史出处', outside('原课程页（已迁址）', source.originalUrl));
   field('原格或页段', record.locator);
   field('来源条款', outside(source.terms, source.termsUrl));
   field('公开记录号', record.id);
