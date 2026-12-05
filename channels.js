@@ -68,7 +68,7 @@ async function main() {
   const columns = [
     {key:'name', label:'频道名称'}, {key:'platform', label:'平台'},
     {key:'martial_project', label:'武术项目及拳种'}, {key:'country', label:'国家及地区'},
-    {key:'subject_type', label:'传播主体类别'}, {key:'checked_at', label:'核查日期'}
+    {key:'subject_type', label:'传播主体类别'}
   ];
   // Optional public fields have no row values in this release. Admission requires a later grant.
   const reserved = [
@@ -138,7 +138,7 @@ async function main() {
   }
   function updateSort() {
     const key=fieldControl.value, asc=direction.value==='asc';
-    const words=key==='platform'?['Bilibili 优先','YouTube 优先']:key==='checked_at'?['最早优先','最新优先']:['升序','降序'];
+    const words=key==='platform'?['Bilibili 优先','YouTube 优先']:['升序','降序'];
     Array.from(direction.options).forEach((o,i)=>{o.textContent=words[i];});
     for (const col of columns) {
       const th=headers.get(col.key), button=th.firstElementChild;
