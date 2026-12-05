@@ -239,7 +239,7 @@
     if(d&&r.dimension!==d||l&&r.layer!==l)return false;
     return r.records.some(id=>byId.has(id)&&context(byId.get(id)));
   }
-  const channelPanel="<section class=\"panel rm-panel\"><div class=\"row\"><h2>数字传播频道</h2><a class=\"text-link\" data-channel-directory href=\"channels.html\">浏览频道名录</a></div><p>全球名录共 78 个已核验的频道，可按平台、地区、武术项目和传播主体检索。</p></section>".replace("channels.html",p("country")&&p("country")!=="GLOBAL"?"channels.html?country="+encodeURIComponent(p("country")):"channels.html");
+  const channelPanel="<section class=\"panel rm-panel\"><div class=\"row\"><h2>数字传播频道</h2><a class=\"text-link\" data-channel-directory href=\"channels.html\">浏览频道名录</a></div><p>全球名录共 85 个已核验的频道，可按平台、地区、武术项目和传播主体检索。</p></section>".replace("channels.html",p("country")&&p("country")!=="GLOBAL"?"channels.html?country="+encodeURIComponent(p("country")):"channels.html");
   function ecology(){
     const selected=layers.find(x=>x.id===p('layer'))||layers[0], l=selected.id,d=p('dim');
     const sub=topics.filter(t=>t.layer===l),topic=sub.find(t=>t.id===p('topic'));

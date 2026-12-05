@@ -402,7 +402,10 @@
     "channel_name": "東京太極拳協会 Tokyo Taijiquan (Tai Chi) Association",
     "homepage": "https://www.youtube.com/channel/UC1MH-LBs2oi0jeSPVV5V_5A",
     "source": "https://www.youtube.com/channel/UC1MH-LBs2oi0jeSPVV5V_5A",
-    "checked_at": "2026-12-05"
+    "checked_at": "2026-12-05",
+    "subject_type": "协会",
+    "martial_project": "太极拳",
+    "country": "JPN"
   },
   {
     "platform": "YouTube",
@@ -434,7 +437,10 @@
     "channel_name": "KungFu Dragon USA",
     "homepage": "https://www.youtube.com/channel/UCGgdUCM28qfJ8b-kl0clMhw",
     "source": "https://www.youtube.com/channel/UCGgdUCM28qfJ8b-kl0clMhw",
-    "checked_at": "2026-12-05"
+    "checked_at": "2026-12-05",
+    "subject_type": "馆校",
+    "martial_project": "少林功夫",
+    "country": "USA"
   },
   {
     "platform": "YouTube",
@@ -450,7 +456,8 @@
     "channel_name": "健棋道館【形意拳、八卦掌、中日兵器】",
     "homepage": "https://www.youtube.com/channel/UCmTtpXb_HjCr_pgjpbk8_Sg",
     "source": "https://www.youtube.com/channel/UCmTtpXb_HjCr_pgjpbk8_Sg",
-    "checked_at": "2026-12-05"
+    "checked_at": "2026-12-05",
+    "martial_project": "形意拳／八卦掌"
   },
   {
     "platform": "YouTube",
@@ -771,5 +778,67 @@
     "source": "https://www.bilibili.com/list/1073455053?bvid=BV1rvrpYkEuk&oid=113768751175872",
     "checked_at": "2026-12-05",
     "martial_project": "自然门／玉门拳"
+  },
+  {
+    "martial_project": "陈氏太极拳",
+    "platform": "YouTube",
+    "homepage": "https://www.youtube.com/channel/UCXP6nA_n2ZVcRxYUy5-XEeA",
+    "channel_name": "大地",
+    "channel_id": "UCXP6nA_n2ZVcRxYUy5-XEeA",
+    "checked_at": "2026-12-05",
+    "source": "https://www.youtube.com/channel/UCXP6nA_n2ZVcRxYUy5-XEeA"
+  },
+  {
+    "martial_project": "八极拳／螳螂拳",
+    "country": "JPN",
+    "platform": "YouTube",
+    "homepage": "https://www.youtube.com/channel/UCOKkCcE3VkdU7hqijUV0EdQ",
+    "channel_name": "WuJinClub",
+    "channel_id": "UCOKkCcE3VkdU7hqijUV0EdQ",
+    "checked_at": "2026-12-05",
+    "source": "https://www.youtube.com/channel/UCOKkCcE3VkdU7hqijUV0EdQ"
+  },
+  {
+    "subject_type": "习练者",
+    "martial_project": "八极拳",
+    "platform": "YouTube",
+    "homepage": "https://www.youtube.com/channel/UCYC6W6lSeTkKyLO4A5XOrRQ",
+    "channel_name": "ゲルーザ【50代から始める八極拳】",
+    "channel_id": "UCYC6W6lSeTkKyLO4A5XOrRQ",
+    "checked_at": "2026-12-05",
+    "source": "https://www.youtube.com/channel/UCYC6W6lSeTkKyLO4A5XOrRQ"
+  },
+  {
+    "martial_project": "八极拳",
+    "platform": "YouTube",
+    "homepage": "https://www.youtube.com/channel/UCA-jZ30-pTGGYvvkmGOjRPQ",
+    "channel_name": "河北省 滄州 李家鎮武術館 八極拳",
+    "channel_id": "UCA-jZ30-pTGGYvvkmGOjRPQ",
+    "checked_at": "2026-12-05",
+    "source": "https://www.youtube.com/channel/UCA-jZ30-pTGGYvvkmGOjRPQ"
+  },
+  {
+    "martial_project": "梅花螳螂拳",
+    "platform": "YouTube",
+    "homepage": "https://www.youtube.com/channel/UC-Jr03f_8Dj6AvpBy1GXPWA",
+    "channel_name": "明林 • 武",
+    "channel_id": "UC-Jr03f_8Dj6AvpBy1GXPWA",
+    "checked_at": "2026-12-05",
+    "source": "https://www.youtube.com/channel/UC-Jr03f_8Dj6AvpBy1GXPWA"
+  },
+  {
+    "platform": "YouTube",
+    "homepage": "https://www.youtube.com/channel/UCazlPqq4BAL5wJFuE89mtxg",
+    "channel_name": "Wushu 武术",
+    "channel_id": "UCazlPqq4BAL5wJFuE89mtxg",
+    "checked_at": "2026-12-05",
+    "source": "https://www.youtube.com/channel/UCazlPqq4BAL5wJFuE89mtxg"
+  },
+  {
+    "platform": "YouTube",
+    "homepage": "https://www.youtube.com/user/minqiangwushu",
+    "channel_name": "minqiangwushu",
+    "checked_at": "2026-12-05",
+    "source": "https://zhouyuewen.wordpress.com/wushu-course-singapore/"
   }
 ]

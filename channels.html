@@ -4,18 +4,26 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <link rel="stylesheet" href="style.css"><link rel="icon" href="data:,"><title>中国武术数字传播频道名录 · CMA-CED</title>
-<link rel="stylesheet" href="channels.css"><script type="module" src="channels.js?v=1.5.3"></script>
+<link rel="stylesheet" href="channels.css?v=1.5.4-r1"><script type="module" src="channels.js?v=1.5.4-r1"></script>
 </head><body><header class="top"><div class="shell toprow"><a class="brand" href="index.html"><span class="seal">武</span><span><strong>CMA-CED</strong><small>全球中国武术跨文化生态数据平台</small></span></a><nav class="nav" aria-label="主导航"><a href="index.html">首页</a><a href="culture.html">文化元素</a><a href="ecology.html">文化生态</a><a href="catalog.html" aria-current="page">资源目录</a><a href="about.html">关于平台</a></nav></div></header>
 <main><nav aria-label="相关目录"><a href="catalog.html">资源目录</a><a href="ecology.html?layer=EXO&amp;topic=T11">大众媒体与数字传播</a></nav>
 <h1>中国武术数字传播频道名录</h1>
-<section aria-label="检索频道"><form id="controls">
-<label class="keyword">频道或主体名称<input id="query" type="search" autocomplete="off"></label>
+<form id="controls" aria-label="频道检索与排列">
+<div class="filter-bar">
+<label class="keyword">频道或主体名称<input id="query" type="search" autocomplete="off" placeholder="搜索频道或主体"></label>
 <label>平台<select id="platform"></select></label>
 <label>国家及地区<select id="country"></select></label>
 <label>武术项目及拳种<select id="martial_project"></select></label>
 <label>传播主体类别<select id="subject_type"></select></label>
-<label>频道名称排序<select id="order"><option value="asc">名称升序</option><option value="desc">名称降序</option></select></label>
-<button type="reset">重置条件</button></form></section>
-<p id="count" role="status" aria-live="polite">正在读取频道名录…</p><ul id="list" aria-label="频道列表"></ul>
+</div>
+<div class="view-bar">
+<label>分组浏览<select id="group"><option value="">不分组</option><option value="platform">按平台</option><option value="martial_project">按拳种</option><option value="country">按国家及地区</option><option value="subject_type">按主体类别</option></select></label>
+<label>排序字段<select id="sort-field"></select></label>
+<label>排序方向<select id="order"><option value="asc">升序</option><option value="desc">降序</option></select></label>
+<button type="reset">重置条件</button>
+</div></form>
+<div class="result-bar"><p id="count" role="status" aria-live="polite">正在读取频道名录…</p>
+<details class="sort-help"><summary>排序与计数说明</summary><p>拳种排序将每个频道的全部拳种名称按中文顺序排列，再逐项比较。相同值按频道名称、主页地址定序。未列明的值排在最后。</p><p>按拳种分组时，每个匹配频道可列入多个拳种组。频道总数按主页去重，各组分别计数。</p></details></div>
+<table id="list" aria-label="频道名录"><thead><tr id="column-heads"></tr></thead></table>
 <dialog id="details" aria-labelledby="detail-title"><form method="dialog"><button autofocus>关闭详情</button></form><h2 id="detail-title"></h2><dl></dl><a id="visit" target="_blank" rel="noopener noreferrer">访问原频道 ↗</a></dialog>
 <noscript>请启用 JavaScript 以筛选和查看频道。</noscript></main></body></html>
