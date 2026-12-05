@@ -274,6 +274,6 @@
     const target=path(page,changes);
     if(page==='index'){refreshHome(target);main.querySelector('select[name="'+key+'"]')?.focus({preventScroll:true});}else location.assign(target);
   });
-  document.querySelector('[data-edition]').textContent=(document.body.dataset.preview?'本地待裁候选 · 公开数据 v':'v')+v.version+' · '+v.date;
+  document.querySelector('[data-edition]').textContent='v'+v.version+' · '+v.date;
   document.body.dataset.ready='yes';
 })().catch(error=>{const main=document.getElementById('main');main.textContent='本版公开资料载入失败，请重新载入页面。';console.error(error.message);});
