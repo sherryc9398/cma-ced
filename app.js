@@ -2,9 +2,17 @@
 const cmaPublicEdition = (() => {
   let pending;
   async function read(name) {
-    const response = await fetch(name, {credentials: 'omit'});
-    if (!response.ok) throw Error('HTTP ' + response.status);
-    return response.json();
+    const url=name==='public-edition.json'?name+'?v=1.5.0':name;
+    for(let attempt=0;attempt<3;attempt++){
+      try {
+        const response=await fetch(url,{credentials:'omit'});
+        if(!response.ok)throw Error('HTTP '+response.status+' '+name);
+        return await response.json();
+      }catch(error){
+        if(attempt===2)throw error;
+        await new Promise(resolve=>setTimeout(resolve,120*(attempt+1)));
+      }
+    }
   }
   async function load() {
     const [base, edition] = await Promise.all([read('data.json'), read('public-edition.json')]);
@@ -42,5 +50,5 @@ const cmaPublicEdition = (() => {
     return projection;
 
   }
-  return () => pending || (pending = load());
+  return Object.assign(() => pending || (pending = load()),{read});
 })();
