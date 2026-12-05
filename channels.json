@@ -315,7 +315,8 @@
     "homepage": "https://www.youtube.com/channel/UCz8jK6-n-uFFTEPgWJbcI2g",
     "country": "MYS",
     "subject_type": "馆校",
-    "checked_at": "2026-12-05"
+    "checked_at": "2026-12-05",
+    "source": "https://dingfengwushu.wordpress.com/"
   },
   {
     "platform": "YouTube",
@@ -348,5 +349,427 @@
     "subject_type": "综合媒体",
     "source": "https://tv.cctv.com/2020/12/21/VIDAX7k9fAsF1Xe3V2ovkMZn201221.shtml",
     "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "Bilibili",
+    "channel_id": "3461583019706516",
+    "channel_name": "张家口八极拳魏教练",
+    "homepage": "https://space.bilibili.com/3461583019706516",
+    "source": "https://www.bilibili.com/video/BV1po4y1W7AJ/",
+    "checked_at": "2026-12-05",
+    "martial_project": "八极拳"
+  },
+  {
+    "platform": "Bilibili",
+    "channel_id": "3493269176585162",
+    "channel_name": "咏春拳涂藤耀",
+    "homepage": "https://space.bilibili.com/3493269176585162",
+    "source": "https://www.bilibili.com/list/3493269176585162?bvid=BV1sL411z7KB&oid=444061466",
+    "checked_at": "2026-12-05",
+    "martial_project": "咏春拳"
+  },
+  {
+    "platform": "Bilibili",
+    "channel_id": "1842106200",
+    "channel_name": "咏春拳李师傅",
+    "homepage": "https://space.bilibili.com/1842106200",
+    "source": "https://www.bilibili.com/video/BV1LP41177vC/",
+    "checked_at": "2026-12-05",
+    "martial_project": "咏春拳"
+  },
+  {
+    "platform": "Bilibili",
+    "channel_id": "3546595587000342",
+    "channel_name": "形意拳天",
+    "homepage": "https://space.bilibili.com/3546595587000342",
+    "source": "https://www.bilibili.com/video/BV1d1i2YsEeC/",
+    "checked_at": "2026-12-05",
+    "martial_project": "形意拳"
+  },
+  {
+    "platform": "Bilibili",
+    "channel_id": "2100491909",
+    "channel_name": "太极传承-沅芷",
+    "homepage": "https://space.bilibili.com/2100491909",
+    "source": "https://www.bilibili.com/list/2100491909?bvid=BV1CN411C74n&oid=486931995",
+    "checked_at": "2026-12-05",
+    "martial_project": "太极拳",
+    "subject_type": "习练者／教学账号"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UC1MH-LBs2oi0jeSPVV5V_5A",
+    "channel_name": "東京太極拳協会 Tokyo Taijiquan (Tai Chi) Association",
+    "homepage": "https://www.youtube.com/channel/UC1MH-LBs2oi0jeSPVV5V_5A",
+    "source": "https://www.youtube.com/channel/UC1MH-LBs2oi0jeSPVV5V_5A",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCzaf1UNaGqt8faN-KxDkJeQ",
+    "channel_name": "Wushu Kung-Fu Master Rakesh Haldar",
+    "homepage": "https://www.youtube.com/channel/UCzaf1UNaGqt8faN-KxDkJeQ",
+    "source": "https://www.youtube.com/channel/UCzaf1UNaGqt8faN-KxDkJeQ",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCck8xj3X7awElaBvNuTE9cA",
+    "channel_name": "XUAN - Gong Fu Academy",
+    "homepage": "https://www.youtube.com/channel/UCck8xj3X7awElaBvNuTE9cA",
+    "source": "https://www.youtube.com/channel/UCck8xj3X7awElaBvNuTE9cA",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCGjfMe7edEwmf1iKO4nrX7g",
+    "channel_name": "Petr Osadchev",
+    "homepage": "https://www.youtube.com/channel/UCGjfMe7edEwmf1iKO4nrX7g",
+    "source": "https://www.youtube.com/channel/UCGjfMe7edEwmf1iKO4nrX7g",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCGgdUCM28qfJ8b-kl0clMhw",
+    "channel_name": "KungFu Dragon USA",
+    "homepage": "https://www.youtube.com/channel/UCGgdUCM28qfJ8b-kl0clMhw",
+    "source": "https://www.youtube.com/channel/UCGgdUCM28qfJ8b-kl0clMhw",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCICt2rXtYicUJPWyClhZLZA",
+    "channel_name": "Gongfutube",
+    "homepage": "https://www.youtube.com/channel/UCICt2rXtYicUJPWyClhZLZA",
+    "source": "https://www.youtube.com/channel/UCICt2rXtYicUJPWyClhZLZA",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCmTtpXb_HjCr_pgjpbk8_Sg",
+    "channel_name": "健棋道館【形意拳、八卦掌、中日兵器】",
+    "homepage": "https://www.youtube.com/channel/UCmTtpXb_HjCr_pgjpbk8_Sg",
+    "source": "https://www.youtube.com/channel/UCmTtpXb_HjCr_pgjpbk8_Sg",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UC3IxKeMxijZcXRMU4qG12kw",
+    "channel_name": "カンフー太極拳道場CENTRAL WUSHU",
+    "homepage": "https://www.youtube.com/channel/UC3IxKeMxijZcXRMU4qG12kw",
+    "source": "https://www.youtube.com/channel/UC3IxKeMxijZcXRMU4qG12kw",
+    "checked_at": "2026-12-05",
+    "country": "JPN",
+    "martial_project": "中国武术／太极拳",
+    "subject_type": "馆校"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UC3K0tcLa7U9h5WwAi9G76BQ",
+    "channel_name": "Sweden Kung fu & Wushu Federation",
+    "homepage": "https://www.youtube.com/channel/UC3K0tcLa7U9h5WwAi9G76BQ",
+    "source": "https://www.youtube.com/channel/UC3K0tcLa7U9h5WwAi9G76BQ",
+    "checked_at": "2026-12-05",
+    "country": "SWE",
+    "martial_project": "中国武术",
+    "subject_type": "协会"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UC5xwsz1YEo2_U_qYgPN6IvQ",
+    "channel_name": "Hungarian Kungfu Federation",
+    "homepage": "https://www.youtube.com/channel/UC5xwsz1YEo2_U_qYgPN6IvQ",
+    "source": "https://www.youtube.com/channel/UC5xwsz1YEo2_U_qYgPN6IvQ",
+    "checked_at": "2026-12-05",
+    "country": "HUN",
+    "martial_project": "中国武术",
+    "subject_type": "协会"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCHVSNPaM3YCHaoR63v3LgOg",
+    "channel_name": "大畑カンフー・太極拳チャンネル",
+    "homepage": "https://www.youtube.com/channel/UCHVSNPaM3YCHaoR63v3LgOg",
+    "source": "https://www.youtube.com/channel/UCHVSNPaM3YCHaoR63v3LgOg",
+    "checked_at": "2026-12-05",
+    "country": "JPN",
+    "martial_project": "太极拳",
+    "subject_type": "教学账号"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCXaTTgiN8VaARvBEhT9RRvQ",
+    "channel_name": "庞超武术系统(中文频道)",
+    "homepage": "https://www.youtube.com/channel/UCXaTTgiN8VaARvBEhT9RRvQ",
+    "source": "https://www.youtube.com/channel/UCXaTTgiN8VaARvBEhT9RRvQ",
+    "checked_at": "2026-12-05",
+    "martial_project": "形意拳／太极拳",
+    "subject_type": "个人教学账号"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCdaLh_LUaTwUiz08tYShSow",
+    "channel_name": "Shaolin Temple UK",
+    "homepage": "https://www.youtube.com/channel/UCdaLh_LUaTwUiz08tYShSow",
+    "source": "https://www.youtube.com/channel/UCdaLh_LUaTwUiz08tYShSow",
+    "checked_at": "2026-12-05",
+    "country": "GBR",
+    "martial_project": "少林功夫",
+    "subject_type": "馆校"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCg3P-sIpTaJbSsVfqrfAHig",
+    "channel_name": "イナミ先生のもふもふ太極拳",
+    "homepage": "https://www.youtube.com/channel/UCg3P-sIpTaJbSsVfqrfAHig",
+    "source": "https://www.youtube.com/channel/UCg3P-sIpTaJbSsVfqrfAHig",
+    "checked_at": "2026-12-05",
+    "martial_project": "太极拳"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCgjcwwxEn6Yue1RfsqLey6A",
+    "channel_name": "陳静カンフーフィットネス ライフ",
+    "homepage": "https://www.youtube.com/channel/UCgjcwwxEn6Yue1RfsqLey6A",
+    "source": "https://www.youtube.com/channel/UCgjcwwxEn6Yue1RfsqLey6A",
+    "checked_at": "2026-12-05",
+    "martial_project": "中国武术／太极拳",
+    "subject_type": "个人教学账号"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCilczE-ts_KYD6b5gSocAhQ",
+    "channel_name": "LAS VEGAS MODERN KUNG FU SCHOOL",
+    "homepage": "https://www.youtube.com/channel/UCilczE-ts_KYD6b5gSocAhQ",
+    "source": "https://www.youtube.com/channel/UCilczE-ts_KYD6b5gSocAhQ",
+    "checked_at": "2026-12-05",
+    "country": "USA",
+    "martial_project": "现代武术",
+    "subject_type": "馆校"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UClMLLplrI6KSMMrCkO-R-sg",
+    "channel_name": "Ecole Wushu Brest",
+    "homepage": "https://www.youtube.com/channel/UClMLLplrI6KSMMrCkO-R-sg",
+    "source": "https://www.youtube.com/channel/UClMLLplrI6KSMMrCkO-R-sg",
+    "checked_at": "2026-12-05",
+    "country": "FRA",
+    "martial_project": "中国武术",
+    "subject_type": "馆校"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCzCrO5-ZVrmWfBCwwb0WrOw",
+    "channel_name": "mkf-fr",
+    "homepage": "https://www.youtube.com/channel/UCzCrO5-ZVrmWfBCwwb0WrOw",
+    "source": "https://www.youtube.com/channel/UCzCrO5-ZVrmWfBCwwb0WrOw",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCMlIPEJG5U5gpci_c4Ls_qw",
+    "channel_name": "Federación Argentina Wushu Kungfu",
+    "homepage": "https://www.youtube.com/channel/UCMlIPEJG5U5gpci_c4Ls_qw",
+    "source": "https://www.youtube.com/channel/UCMlIPEJG5U5gpci_c4Ls_qw",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCxzBU8LbVCl0qSHAWJmPgVA",
+    "channel_name": "BonifacioLim",
+    "homepage": "https://www.youtube.com/channel/UCxzBU8LbVCl0qSHAWJmPgVA",
+    "source": "https://www.youtube.com/channel/UCxzBU8LbVCl0qSHAWJmPgVA",
+    "checked_at": "2026-12-05",
+    "martial_project": "五祖拳",
+    "subject_type": "个人教学账号"
+  },
+  {
+    "platform": "Bilibili",
+    "channel_id": "273466963",
+    "channel_name": "少林塔沟武校",
+    "homepage": "https://space.bilibili.com/273466963",
+    "source": "https://www.bilibili.com/video/BV1D64y1h7Pp/",
+    "checked_at": "2026-12-05",
+    "martial_project": "武术套路"
+  },
+  {
+    "platform": "Bilibili",
+    "channel_id": "517212645",
+    "channel_name": "鸽武缘",
+    "homepage": "https://space.bilibili.com/517212645",
+    "source": "https://www.bilibili.com/list/517212645?bvid=BV1N4hczkE1D&oid=114940354498270",
+    "checked_at": "2026-12-05",
+    "martial_project": "通背拳（作品定位）"
+  },
+  {
+    "platform": "Bilibili",
+    "channel_id": "1120282714",
+    "channel_name": "功夫陈老师",
+    "homepage": "https://space.bilibili.com/1120282714",
+    "source": "https://www.bilibili.com/list/1120282714?bvid=BV1Hm4y1y7HA&oid=697849194",
+    "checked_at": "2026-12-05",
+    "martial_project": "传统武术"
+  },
+  {
+    "platform": "Bilibili",
+    "channel_id": "3546738805705677",
+    "channel_name": "武当十三",
+    "homepage": "https://space.bilibili.com/3546738805705677",
+    "checked_at": "2026-12-05",
+    "martial_project": "武当武术／太极拳"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UC63YfpeLbTuKdJ0FWkWA1_g",
+    "channel_name": "southernmantiskungfu",
+    "homepage": "https://www.youtube.com/channel/UC63YfpeLbTuKdJ0FWkWA1_g",
+    "source": "https://www.youtube.com/channel/UC63YfpeLbTuKdJ0FWkWA1_g",
+    "checked_at": "2026-12-05",
+    "martial_project": "南派螳螂拳"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCvPqD39gpfkHdXK0_OiUt4Q",
+    "channel_name": "MyChowGar - Southern Praying Mantis Kung Fu",
+    "homepage": "https://www.youtube.com/channel/UCvPqD39gpfkHdXK0_OiUt4Q",
+    "source": "https://www.youtube.com/channel/UCvPqD39gpfkHdXK0_OiUt4Q",
+    "checked_at": "2026-12-05",
+    "martial_project": "周家螳螂拳",
+    "subject_type": "馆校"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCbuoo4aYB-MvUzPyAlkFFgw",
+    "channel_name": "Praying Mantis Kung Fu Academy",
+    "homepage": "https://www.youtube.com/channel/UCbuoo4aYB-MvUzPyAlkFFgw",
+    "source": "https://www.youtube.com/channel/UCbuoo4aYB-MvUzPyAlkFFgw",
+    "checked_at": "2026-12-05",
+    "country": "USA",
+    "martial_project": "梅花螳螂拳",
+    "subject_type": "馆校"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCfOGGu3E-9evMIIfponTYrw",
+    "channel_name": "香港拳學研究會Hong Kong Martial Arts Science Association",
+    "homepage": "https://www.youtube.com/channel/UCfOGGu3E-9evMIIfponTYrw",
+    "source": "https://www.youtube.com/channel/UCfOGGu3E-9evMIIfponTYrw",
+    "checked_at": "2026-12-05",
+    "martial_project": "中国武术",
+    "subject_type": "武术研究团体"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UC6r1jxhAG4bXYN9aWma9qqw",
+    "channel_name": "[食]鶴拳(SHI-HE-QUAN Kung Fu)",
+    "homepage": "https://www.youtube.com/channel/UC6r1jxhAG4bXYN9aWma9qqw",
+    "source": "https://www.youtube.com/channel/UC6r1jxhAG4bXYN9aWma9qqw",
+    "checked_at": "2026-12-05",
+    "martial_project": "食鹤拳"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCQ3YzuTt84yGmKeIhq4rW4w",
+    "channel_name": "Taijiquan SG",
+    "homepage": "https://www.youtube.com/channel/UCQ3YzuTt84yGmKeIhq4rW4w",
+    "source": "https://www.youtube.com/channel/UCQ3YzuTt84yGmKeIhq4rW4w",
+    "checked_at": "2026-12-05",
+    "martial_project": "太极拳／螳螂拳",
+    "subject_type": "赛事记录账号"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UC99gqgbcz3Z0HFsRa5cCDQw",
+    "channel_name": "CENTRE DES ARTS MARTIAUX",
+    "homepage": "https://www.youtube.com/channel/UC99gqgbcz3Z0HFsRa5cCDQw",
+    "source": "https://www.youtube.com/channel/UC99gqgbcz3Z0HFsRa5cCDQw",
+    "checked_at": "2026-12-05",
+    "martial_project": "少林功夫／太极拳",
+    "subject_type": "教学账号"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCzM41NpaR9QsIlyZUdYTjrA",
+    "channel_name": "Hung Sing Martial Arts Association",
+    "homepage": "https://www.youtube.com/channel/UCzM41NpaR9QsIlyZUdYTjrA",
+    "source": "https://www.youtube.com/channel/UCzM41NpaR9QsIlyZUdYTjrA",
+    "checked_at": "2026-12-05",
+    "martial_project": "蔡李佛拳",
+    "subject_type": "教学账号"
+  },
+  {
+    "platform": "Bilibili",
+    "channel_id": "2131263246",
+    "channel_name": "陈家沟国际太极院张朋",
+    "homepage": "https://space.bilibili.com/2131263246",
+    "source": "https://www.bilibili.com/list/2131263246?bvid=BV1rS411c7SB&oid=1906102806",
+    "checked_at": "2026-12-05",
+    "martial_project": "陈氏太极拳"
+  },
+  {
+    "platform": "Bilibili",
+    "channel_id": "357071859",
+    "channel_name": "武当韩湘子",
+    "homepage": "https://space.bilibili.com/357071859",
+    "source": "https://www.bilibili.com/list/357071859?bvid=BV1qj411Q7WL&oid=444655870",
+    "checked_at": "2026-12-05",
+    "martial_project": "武当武术／螳螂拳"
+  },
+  {
+    "platform": "Bilibili",
+    "channel_id": "68015432",
+    "channel_name": "武术研究所周末8点播",
+    "homepage": "https://space.bilibili.com/68015432",
+    "source": "https://www.bilibili.com/list/68015432?bvid=BV1SjroYXETr&oid=113790242786317",
+    "checked_at": "2026-12-05",
+    "martial_project": "形意拳"
+  },
+  {
+    "platform": "Bilibili",
+    "channel_id": "414388733",
+    "channel_name": "翀师兄练起来",
+    "homepage": "https://space.bilibili.com/414388733",
+    "source": "https://www.bilibili.com/list/414388733?bvid=BV1Xo4gzMEm3&oid=115361210960072",
+    "checked_at": "2026-12-05",
+    "martial_project": "双手剑术"
+  },
+  {
+    "platform": "Bilibili",
+    "channel_id": "1265254653",
+    "channel_name": "皇后教武术",
+    "homepage": "https://space.bilibili.com/1265254653",
+    "source": "https://www.bilibili.com/list/1265254653?bvid=BV1AH4y1u7AC&oid=1054688647",
+    "checked_at": "2026-12-05",
+    "martial_project": "传统武术"
+  },
+  {
+    "platform": "YouTube",
+    "subject_name": "Wushu Cebu",
+    "homepage": "https://www.youtube.com/user/wushucebu",
+    "source": "https://gravatar.com/wushucebu",
+    "checked_at": "2026-12-05",
+    "country": "PHL",
+    "martial_project": "中国武术",
+    "subject_type": "武术团体"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCJXwRVI4GWTbjqTUjjBOTUQ",
+    "subject_name": "Kung Fu Republic",
+    "homepage": "https://www.youtube.com/channel/UCJXwRVI4GWTbjqTUjjBOTUQ",
+    "source": "https://kungfu-republic.com.sg/",
+    "checked_at": "2026-12-05",
+    "martial_project": "中国武术",
+    "subject_type": "馆校"
+  },
+  {
+    "platform": "Bilibili",
+    "channel_id": "1073455053",
+    "channel_name": "嗯哈咯咯",
+    "homepage": "https://space.bilibili.com/1073455053",
+    "source": "https://www.bilibili.com/list/1073455053?bvid=BV1rvrpYkEuk&oid=113768751175872",
+    "checked_at": "2026-12-05",
+    "martial_project": "自然门／玉门拳"
   }
 ]

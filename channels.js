@@ -1,6 +1,6 @@
 const element = id => document.getElementById(id);
 const filters = ['platform', 'country', 'martial_project', 'subject_type'];
-const region = {CHN:'中国', USA:'美国', JPN:'日本', DEU:'德国', GBR:'英国', ARG:'阿根廷', CAN:'加拿大', FRA:'法国', AUS:'澳大利亚', THA:'泰国', MYS:'马来西亚', SGP:'新加坡', MULTI:'跨国'};
+const region = {CHN:'中国', USA:'美国', JPN:'日本', DEU:'德国', GBR:'英国', ARG:'阿根廷', CAN:'加拿大', FRA:'法国', AUS:'澳大利亚', THA:'泰国', MYS:'马来西亚', SGP:'新加坡', HUN:'匈牙利', PHL:'菲律宾', SWE:'瑞典', MULTI:'跨国'};
 const labels = {platform:'平台', channel_name:'频道显示名', subject_name:'传播主体名称', country:'国家及地区', martial_project:'武术项目及拳种', subject_type:'传播主体类别', channel_id:'频道 ID', checked_at:'核查日期', source:'出处'};
 const collate = new Intl.Collator('zh-CN', {sensitivity:'base', numeric:true});
 const missing = '_missing';
@@ -39,7 +39,9 @@ function showDetails(row, button) {
 dialog.addEventListener('close', () => lastButton?.focus());
 
 async function main() {
-  const response = await fetch(new URL('channels.json', import.meta.url));
+  const directory = new URL('channels.json', import.meta.url);
+  directory.search = new URL(import.meta.url).search;
+  const response = await fetch(directory);
   if (!response.ok) throw Error('读取失败');
   const rows = await response.json();
   for (const key of filters) {
