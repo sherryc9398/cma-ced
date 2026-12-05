@@ -2,7 +2,7 @@
 const cmaPublicEdition = (() => {
   let pending;
   async function read(name) {
-    const url=name==='public-edition.json'?name+'?v=1.5.1':name;
+    const url=name==='public-edition.json'?name+'?v=1.5.2':name;
     for(let attempt=0;attempt<3;attempt++){
       try {
         const response=await fetch(url,{credentials:'omit'});
@@ -47,6 +47,9 @@ const cmaPublicEdition = (() => {
     projection.records.push(...resources.records);
     projection.sources.push(...resources.sources);
     projection.resourceIndex = resources.resourceIndex;
+    const [extension,directoryKeys]=await Promise.all([read('public-topic-directory.json'),read('public-directory-keys.json')]);
+    projection.directoryExtension={...extension,directoryKeys};
+    projection.records=projection.records.map(r=>extension.cardTopics[r.id]?{...r,topics:[...new Set([...(r.topics||[]),...extension.cardTopics[r.id]])]}:r);
     return projection;
 
   }

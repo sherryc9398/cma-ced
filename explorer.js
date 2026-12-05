@@ -110,6 +110,10 @@
   }
   function showDirectory(item,entry,f,full=false){
     const url=sourcePath(item.s.id,{...scopedURL(f),directory:entry.key});
+    if(entry.meta){
+      const m=entry.meta;
+      return '<details class="rm-measure" data-meta="'+attr(m.id)+'"'+(full?' open':'')+'><summary>'+attr(m.title)+' <small>'+attr(m.kind)+'</small></summary><p>'+attr(m.note)+'</p><ul>'+m.refs.map(r=>'<li>'+external(r.title,r.url)+'</li>').join('')+'</ul>'+(full?'':link('查看目录及出处',url,'text-link'))+'</details>';
+    }
     if(entry.metric){
       const m=entry.metric;
       return '<details class="rm-measure" data-metric="'+attr(m.id)+'"'+(full?' open':'')+'><summary>'+attr(m.title)+'</summary><p>'+attr(m.definition)+'</p><p class="fine">'+attr([m.unit,m.window,m.breakdown].join(' · '))+'</p>'+external('在 Sport England 官方工具中查阅',guide.link.online.toolUrl)+(full?'':'　'+link('查看指标说明',url,'text-link'))+'</details>';
@@ -146,12 +150,12 @@
   function resourcePage(){
     const f=resourceState({resource:p('resource')}),item=model.results(f)[0];
     if(!item)return returnLink()+'<section class="panel"><h1>当前条件下没有对应资源</h1>'+link('返回资源目录',resourceListURL())+'</section>';
-    const all=model.directories(item), selected=p('directory'),dir=all.find(a=>a.key===selected);
+    const all=model.directories(item), selected=p('directory'),dir=all.find(a=>a.key===selected||a.title===selected);
     if(selected&&!dir)return returnLink()+'<p class="empty">当前条件下没有这项目录。</p>';
     const al=item.s.id===model.al,s=item.s,z=guide.derivedCount.survey;
     const group=groupText([item]);const conditions=[v.areas[f.country],dname(f.dim),lname(f.layer),topics.find(t=>t.id===f.topic)?.name,f.q].filter(Boolean).join(' · ');
     let body='';
-    if(dir&&!dir.metric){
+    if(dir&&!dir.metric&&!dir.meta){
       const max=Math.max(1,Math.ceil(dir.rows.length/20)),pg=Math.min(max,Math.max(1,parseInt(p('pg'),10)||1));
       body='<p data-leaf-total="'+dir.rows.length+'">'+dir.rows.length+' 条底层记录</p>'+dir.rows.slice((pg-1)*20,pg*20).map(r=>briefRecord(r)).join('')+pager(pg,max);
     }else body=dir?showDirectory(item,dir,f,true):all.map(d=>showDirectory(item,d,f)).join('');
@@ -313,7 +317,9 @@
     const f=resourceState(), rr=unified?model.results(f):[];
     const alMatch=word?rr.find(x=>x.s.id===model.al):null;
     const hits=alMatch?'<section class="rm-search-matches"><h3>匹配的调查指标</h3><div class="rm-metrics">'+alMatch.metrics.map(m=>link(m.title,sourcePath(model.al,{directory:m.id}),'pill','hit="'+m.id+'"')).join('')+'</div></section>':'';
-    const mixed=(unified?hits+resourcePanel(f,rr,4):'')+(!pool&&!p('scope')&&!p('q')&&!p('dim')&&!p('layer')&&!p('topic')?channelPanel:'');
+    const metadataHits=word?rr.flatMap(i=>(i.meta||[]).map(m=>link(m.title,sourcePath(i.s.id,{directory:m.id}),'pill','directory-hit="'+m.id+'"'))):[];
+    const extraHits=metadataHits.length?'<section class="rm-search-matches"><h3>匹配的指标与文献目录</h3><div class="rm-metrics">'+metadataHits.join('')+'</div></section>':'';
+    const mixed=(unified?hits+extraHits+resourcePanel(f,rr,4):'')+(!pool&&!p('scope')&&!p('q')&&!p('dim')&&!p('layer')&&!p('topic')?channelPanel:'');
     return returnLink()+hero('Resource catalogue','资源目录','按原始出处追溯资料，按当前条件浏览检索结果。')+'<section class="panel"><div class="modetabs">'+studyTabs+'</div><div class="pills">'+Object.entries(collection).map(([k,name])=>link(name,path('catalog',{collection:p('collection')===k?'':k,pg:''}),'pill '+(p('collection')===k?'chosen':''))).join('')+'</div>'+fields()+search+mixed+(p('pool')==='facts'?'<p>事实摘要按有独立文字说明的数据与事实计数。</p>':'')+'<details'+(p('kind')||cov?' open':'')+'><summary>资料类型及公开状态</summary><div class="fields">'+select('kind','资料类型',kinds,'全部类型')+select('coverage','公开状态',[{id:'substantive',name:'实质资料'},{id:'missing',name:'原表缺值'},{id:'reference',name:'书目及机构索引'},{id:'point',name:'公布数值'},{id:'limit',name:'低于显示单位'}],'全部目录')+'</div></details><div class="row"><h2 id="result-heading">'+(cellStudy?'有公开研究证据的组合':pool?'研究专题与证据':series?'来源系列':scope==='cell'?attr(modes[currentMode]):scope==='oneAxis'?'单轴相关线索':scope==='background'?'未标轴的一般背景':(p('pool')==='allrows'?'原表与书目记录':'数据与事实'))+'</h2><b data-total="'+n+'">'+n+' 项</b></div>'+(scope==='cell'?'<p>'+attr(dname(d)+' × '+lname(l))+'</p>':'')+crossnav+(cellStudy?cellList:pool?studyList(studies):series?seriesView:items.map(r=>'<article class="entry" data-result="'+attr(r.id)+'"><span class="entry-mark">▤</span><div><h3>'+link(r.title,path('catalog',{record:r.id,from:current}))+'</h3><small>'+attr([v.areas[r.country],r.kind,r.period,src.get(r.source).provider].filter(Boolean).join(' · '))+'</small></div>'+link('查看 ›',path('catalog',{record:r.id,from:current}),'open-record')+'</article>').join('')||'<p class="empty">当前公开条件下没有匹配资料。</p>')+(!pool&&max>1?'<div class="pager">'+(pg>1?link('‹ 上一页',path('catalog',{pg:pg-1}),'pill'):'')+' '+pg+' / '+max+' '+(pg<max?link('下一页 ›',path('catalog',{pg:pg+1}),'pill'):'')+'</div>':'')+'</section>';
   }
   function about(){return document.getElementById('about-copy').innerHTML+'<section class="panel"><h2>本版公开范围</h2><p>'+v.version+' 收录 '+records.length+' 条目录记录，其中 '+cards.length+' 条为数据与事实。目录记录引用 '+v.sources.length+' 项来源，研究资源共 '+(v.sources.length+(v.resourceIndex||[]).length)+' 个独立入口。'+link('查看公开目录',path('catalog',{},false))+'</p></section>';}

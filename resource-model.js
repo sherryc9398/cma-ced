@@ -64,31 +64,47 @@ function createResourceModel(v, guide, extension={}) {
     if(f.dim&&f.layer)return (s.pairs||[]).some(p=>p[0]===f.dim&&p[1]===f.layer)||(ext.pairs||[]).some(p=>(!f.country||p[0]===f.country)&&p[1]===f.dim&&p[2]===f.layer);
     return (!f.dim||dt.includes(f.dim))&&(!f.layer||lt.includes(f.layer)||f.topic&&topics.get(f.topic)===f.layer);
   }
+  function metaResults(s,f,nameHit){
+    const dirs=(extension.metadata||{})[s.id]||[];
+    return dirs.filter(m=>{
+      const countries=m.countries||s.countries||[];
+      if(f.country&&!countries.includes(f.country)||f.local||f.geo&&f.geo!=='actual'||f.kind) return false;
+      if(f.collection&&!(s.id===al&&f.collection==='survey'))return false;
+      if(f.topic&&!(m.topics||[]).includes(f.topic)) return false;
+      if(f.dim&&f.layer){
+        if(!(m.pairs||[]).some(p=>p[0]===f.dim&&p[1]===f.layer))return false;
+      }else if((f.dim&&!(m.dimensions||[]).includes(f.dim))||(f.layer&&!(m.layers||[]).includes(f.layer)&&!(m.topics||[]).some(t=>topics.get(t)===f.layer)))return false;
+      return nameHit||contains([m.title,m.kind,m.note,...m.refs.map(r=>r.title)].join(' '),f.q);
+    });
+  }
   function results(f={}) {
     const out=[];
     for(const s of sourceList){
       if(f.resource&&s.id!==f.resource||f.source&&s.id!==f.source||f.category&&headings.get(s.id)!==f.category)continue;
       const nameHit=contains(entryText(s),f.q);
+      const meta=metaResults(s,f,nameHit);
       if(s.id===al){
         const scope=alScope(f);const filtered=scope.filter(m=>nameHit||metricText(m,f.q));
-        if(filtered.length)out.push({s,rows:[],metrics:filtered,category:headings.get(s.id)});
+        if(filtered.length||meta.length)out.push({s,rows:[],metrics:filtered,meta,category:headings.get(s.id)});
         continue;
       }
       const rr=bySource.get(s.id).filter(r=>matchingRecord(r,f)&&(nameHit||contains(rowText(r),f.q)));
       const supporting=rr.some(substantive);
-      if(supporting||(!f.dim&&!f.layer&&!f.topic&&rr.length)||own(s,f)&&nameHit)out.push({s,rows:rr,metrics:[],category:headings.get(s.id)});
+      if(meta.length||supporting||(!f.dim&&!f.layer&&!f.topic&&rr.length)||own(s,f)&&nameHit)out.push({s,rows:rr,metrics:[],meta,category:headings.get(s.id)});
     }
     return out;
   }
   function directories(item){
-    if(item.s.id===al)return item.metrics.map(m=>({key:m.id,title:m.title,metric:m,rows:[]}));
+    const meta=(item.meta||[]).map(m=>({key:m.id,title:m.title,meta:m,rows:[]}));
+    if(item.s.id===al)return [...item.metrics.map(m=>({key:m.id,title:m.title,metric:m,rows:[]})),...meta];
     const groups=new Map();
     for(const r of item.rows){
       const key=r.title||r.subject||r.id;
       if(!groups.has(key))groups.set(key,{key,title:key,rows:[]});
       groups.get(key).rows.push(r);
     }
-    return [...groups.values()];
+    const ids=extension.directoryKeys[item.s.id]||{};
+    return [...[...groups.values()].map(d=>({...d,key:ids[d.title]})),...meta];
   }
   return {al,results,directories,substantive,members,matchingRecord,alScope,metricText,headings,sources,bySource,topics};
 }
