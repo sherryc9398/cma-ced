@@ -35,6 +35,10 @@ const cmaPublicEdition = (() => {
       projection.sources.push(...update.sources);
       projection.researchEvidence.push(...update.study);
     }
+    const resources = await read(edition.resourceEdition.name);
+    projection.records.push(...resources.records);
+    projection.sources.push(...resources.sources);
+    projection.resourceIndex = resources.resourceIndex;
     return projection;
 
   }
