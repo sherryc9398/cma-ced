@@ -1,0 +1,352 @@
+[
+  {
+    "platform": "Bilibili",
+    "channel_id": "1750900401",
+    "subject_name": "国际武术联合会",
+    "homepage": "https://space.bilibili.com/1750900401",
+    "country": "MULTI",
+    "martial_project": "中国武术",
+    "subject_type": "国际协会",
+    "source": "https://xhimg.iwuf.org/xhimg/soft/240620/Att.02-2024WWKD-brochure-EN.pdf#page=7",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCO3e4KfGXq4FG_nC7h5kNhg",
+    "channel_name": "日本武術太極拳連盟",
+    "homepage": "https://www.youtube.com/channel/UCO3e4KfGXq4FG_nC7h5kNhg",
+    "country": "JPN",
+    "martial_project": "武术太极拳",
+    "subject_type": "协会",
+    "source": "https://www.jwtf.or.jp/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCQQ6ribXnzzuB1BdDbI0W7w",
+    "subject_name": "Chinese Kung-Fu, Wu-Su Association",
+    "homepage": "https://www.youtube.com/channel/UCQQ6ribXnzzuB1BdDbI0W7w",
+    "country": "USA",
+    "martial_project": "中国功夫",
+    "subject_type": "协会",
+    "source": "https://kungfuwusu.com/videos/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "subject_name": "Yang Chengfu Tai Chi Center Seattle (Yang Family Tai Chi Center of Seattle)",
+    "homepage": "https://www.youtube.com/@ycfseattle",
+    "country": "USA",
+    "martial_project": "太极拳",
+    "subject_type": "馆校",
+    "source": "https://yangtaichiseattle.com/tai-chi-info/resources",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UC6AikKT5ppXRJz6m5oQU4_w",
+    "subject_name": "八極螳螂武藝總舘日本分舘",
+    "homepage": "https://www.youtube.com/channel/UC6AikKT5ppXRJz6m5oQU4_w",
+    "country": "JPN",
+    "martial_project": "八极拳／螳螂拳",
+    "subject_type": "馆校",
+    "source": "https://www.pachitanglang.jp/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCh1BaInTw7GpZYWr533i2cQ",
+    "subject_name": "日本カンフー武術協会 (JKMA)",
+    "homepage": "https://www.youtube.com/channel/UCh1BaInTw7GpZYWr533i2cQ",
+    "country": "JPN",
+    "martial_project": "中国武术／太极拳",
+    "subject_type": "协会",
+    "source": "https://www.kungfu-jp.com/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCYsZ9zoskLmoxZMZftA1RlQ",
+    "subject_name": "Wushu Taichi Akademie",
+    "homepage": "https://www.youtube.com/channel/UCYsZ9zoskLmoxZMZftA1RlQ",
+    "country": "DEU",
+    "martial_project": "武术／太极拳",
+    "subject_type": "馆校",
+    "source": "https://www.wushu.de/videos/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCKM1xkpBj1Zbyr26J9syplA",
+    "subject_name": "UK Wing Chun Kung Fu Association (UKWCKFA), National HQ",
+    "homepage": "https://www.youtube.com/channel/UCKM1xkpBj1Zbyr26J9syplA",
+    "country": "GBR",
+    "martial_project": "咏春拳",
+    "subject_type": "协会",
+    "source": "https://www.ukwingchun.com/ukwckfa-national-hq/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCwlT6Duh7D_nb93Y3mN9ixg",
+    "subject_name": "The United States of America Wushu Kungfu Federation",
+    "homepage": "https://www.youtube.com/channel/UCwlT6Duh7D_nb93Y3mN9ixg",
+    "country": "USA",
+    "martial_project": "现代武术套路与散打",
+    "subject_type": "协会",
+    "source": "https://usawkf.org/contact/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCvuKs8HmMDfHzljK5vXsFwQ",
+    "channel_name": "Plum Blossom International Federation",
+    "homepage": "https://www.youtube.com/channel/UCvuKs8HmMDfHzljK5vXsFwQ",
+    "martial_project": "蔡李佛拳／太极拳",
+    "subject_type": "跨国武术组织",
+    "source": "https://www.plumblossom.net/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCdZL9k3QTL6D0NAyY6xJNog",
+    "subject_name": "Wan Fu – Schule für Kung Fu und Selbstverteidigung",
+    "homepage": "https://www.youtube.com/channel/UCdZL9k3QTL6D0NAyY6xJNog",
+    "country": "DEU",
+    "martial_project": "中国功夫",
+    "subject_type": "馆校",
+    "source": "https://www.wanfu.de/aktuelles/videos.html",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCGlzghOcPppBTlOFim10NAw",
+    "subject_name": "British Council for Chinese Martial Arts (BCCMA)",
+    "homepage": "https://www.youtube.com/channel/UCGlzghOcPppBTlOFim10NAw",
+    "country": "GBR",
+    "martial_project": "中国武术",
+    "subject_type": "协会",
+    "source": "https://bccma.com/coaching-standards",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UC0xxLXQk2hibod1VilvMY_A",
+    "subject_name": "International Wushu Federation",
+    "homepage": "https://www.youtube.com/channel/UC0xxLXQk2hibod1VilvMY_A",
+    "country": "MULTI",
+    "martial_project": "中国武术",
+    "subject_type": "国际协会",
+    "source": "https://www.iwuf.org/en/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UC1_1_zwC-K4AeUr-dpyKVEg",
+    "channel_name": "UK Shaolin",
+    "homepage": "https://www.youtube.com/channel/UC1_1_zwC-K4AeUr-dpyKVEg",
+    "country": "GBR",
+    "martial_project": "少林武术",
+    "subject_type": "馆校",
+    "source": "https://www.ukshaolin.com/contact/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCKjvMZKMdDoskGF-7XxbaOA",
+    "channel_name": "CAWS WUSHU",
+    "homepage": "https://www.youtube.com/channel/UCKjvMZKMdDoskGF-7XxbaOA",
+    "country": "ARG",
+    "martial_project": "中国武术",
+    "subject_type": "武术俱乐部",
+    "source": "https://caws.com.ar/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UC1Z5nmLz3jFRHTn7zP5y1VQ",
+    "channel_name": "Jochen Wolfgramm",
+    "homepage": "https://www.youtube.com/channel/UC1Z5nmLz3jFRHTn7zP5y1VQ",
+    "country": "DEU",
+    "martial_project": "中国武术",
+    "subject_type": "个人教学账号",
+    "source": "https://www.zhenwu-osnabrueck.de/kontakt/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCzFJbIIVb8MsDEwAx4BwlFw",
+    "channel_name": "CalgaryTaiChiMartialArts",
+    "homepage": "https://www.youtube.com/channel/UCzFJbIIVb8MsDEwAx4BwlFw",
+    "country": "CAN",
+    "martial_project": "太极拳／武术套路",
+    "subject_type": "馆校",
+    "source": "https://www.calgarytaichi.com/about",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCpPdT8khd2abdFly44LZMcQ",
+    "channel_name": "FranceShaolinClub",
+    "homepage": "https://www.youtube.com/channel/UCpPdT8khd2abdFly44LZMcQ",
+    "country": "FRA",
+    "martial_project": "少林功夫",
+    "subject_type": "馆校",
+    "source": "https://www.shaolin-shihengjun.com/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCzSvX5S5teRgk5oQs6_EBmQ",
+    "channel_name": "UCLA Wushu",
+    "homepage": "https://www.youtube.com/channel/UCzSvX5S5teRgk5oQs6_EBmQ",
+    "country": "USA",
+    "martial_project": "现代武术套路",
+    "subject_type": "大学社团",
+    "source": "https://community.ucla.edu/clubsport/wushu",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "subject_name": "Académie de Wing Chun de Sifu Didier Beddar",
+    "homepage": "https://www.youtube.com/c/Acad%C3%A9miedeWingChundeSifuDidierBeddar",
+    "country": "FRA",
+    "martial_project": "咏春拳",
+    "subject_type": "馆校",
+    "source": "https://www.wingchunbeddar.com/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCzfbuyXqesSoAvKY2i-AU7A",
+    "subject_name": "Qufu Shaolin Kung Fu School",
+    "homepage": "https://www.youtube.com/channel/UCzfbuyXqesSoAvKY2i-AU7A",
+    "country": "CHN",
+    "martial_project": "少林功夫",
+    "subject_type": "馆校",
+    "source": "https://www.shaolinskungfuschool.com/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCGSXIL1IZX9jsBtE14hkshg",
+    "subject_name": "Choy Lee Fut Sydney",
+    "homepage": "https://www.youtube.com/channel/UCGSXIL1IZX9jsBtE14hkshg",
+    "country": "AUS",
+    "martial_project": "蔡李佛拳",
+    "subject_type": "馆校",
+    "source": "https://choyleefut.org/australia/sydney/instructors",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCeK9WgRPUD5eOVZW-fCFBYg",
+    "subject_name": "Sifu Kuttel",
+    "homepage": "https://www.youtube.com/channel/UCeK9WgRPUD5eOVZW-fCFBYg",
+    "martial_project": "蔡李佛拳",
+    "subject_type": "教学账号",
+    "source": "https://www.sifukuttel.com/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCPo_1M6nlHMCWl7tsKBhj5g",
+    "subject_name": "Chen-Stil Taijiquan Netzwerk Deutschland",
+    "homepage": "https://www.youtube.com/channel/UCPo_1M6nlHMCWl7tsKBhj5g",
+    "country": "DEU",
+    "martial_project": "陈氏太极拳",
+    "subject_type": "教学网络",
+    "source": "https://www.ctnd.de/links-2",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "subject_name": "Nam Yang Kung Fu",
+    "homepage": "https://www.youtube.com/user/namyang1954",
+    "country": "THA",
+    "martial_project": "传统功夫",
+    "subject_type": "馆校",
+    "source": "https://tigercranelondon.wixsite.com/tigercrane/welcome",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "subject_name": "Mu Shin Martial Culture",
+    "homepage": "https://www.youtube.com/c/mushinmartialculture",
+    "martial_project": "形意拳／八卦掌",
+    "subject_type": "文化媒介",
+    "source": "https://www.mushinmartialculture.com/youtube",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "subject_name": "Chicago Tai Chi",
+    "homepage": "https://www.youtube.com/c/ChicagoTaiChi",
+    "country": "USA",
+    "martial_project": "太极拳",
+    "subject_type": "馆校",
+    "source": "https://www.chicagotaichi.org/video-put-more-qi-in-your-qigong/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCnWbYukwGkgW3W1PBVfWEMA",
+    "subject_name": "Monkey Steals Peach",
+    "homepage": "https://www.youtube.com/channel/UCnWbYukwGkgW3W1PBVfWEMA",
+    "subject_type": "独立创作者",
+    "source": "https://monkeystealspeach.com/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UC_9wlnLytN4PLwkSEjLx3mw",
+    "subject_name": "Wu Tan NJ",
+    "homepage": "https://www.youtube.com/channel/UC_9wlnLytN4PLwkSEjLx3mw",
+    "country": "USA",
+    "martial_project": "八极拳",
+    "subject_type": "馆校",
+    "source": "https://www.wutannj.com/home",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCz8jK6-n-uFFTEPgWJbcI2g",
+    "subject_name": "Ding Feng Wushu Academy",
+    "homepage": "https://www.youtube.com/channel/UCz8jK6-n-uFFTEPgWJbcI2g",
+    "country": "MYS",
+    "subject_type": "馆校",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UC6XdJH--n92zloR0MvKoTUg",
+    "subject_name": "Nam Wah Pai",
+    "homepage": "https://www.youtube.com/channel/UC6XdJH--n92zloR0MvKoTUg",
+    "country": "SGP",
+    "martial_project": "太极拳／南华派武术",
+    "subject_type": "武术团体",
+    "source": "https://namwahpai.sg/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UC24lHGcjz7w3QMq1Hq1LpVg",
+    "subject_name": "TCCII",
+    "homepage": "https://www.youtube.com/channel/UC24lHGcjz7w3QMq1Hq1LpVg",
+    "martial_project": "太极拳",
+    "subject_type": "教育机构",
+    "source": "https://www.tccii.com/",
+    "checked_at": "2026-12-05"
+  },
+  {
+    "platform": "YouTube",
+    "channel_id": "UCAYkj2Fz9EvAe2fGJEGMXnQ",
+    "subject_name": "CCTV纪录",
+    "homepage": "https://www.youtube.com/channel/UCAYkj2Fz9EvAe2fGJEGMXnQ",
+    "country": "CHN",
+    "martial_project": "中国武术",
+    "subject_type": "综合媒体",
+    "source": "https://tv.cctv.com/2020/12/21/VIDAX7k9fAsF1Xe3V2ovkMZn201221.shtml",
+    "checked_at": "2026-12-05"
+  }
+]

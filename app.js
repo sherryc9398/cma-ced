@@ -2,7 +2,7 @@
 const cmaPublicEdition = (() => {
   let pending;
   async function read(name) {
-    const url=name==='public-edition.json'?name+'?v=1.5.0':name;
+    const url=name==='public-edition.json'?name+'?v=1.5.1':name;
     for(let attempt=0;attempt<3;attempt++){
       try {
         const response=await fetch(url,{credentials:'omit'});
